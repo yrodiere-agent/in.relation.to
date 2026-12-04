@@ -1,0 +1,17 @@
+# Deploy the blog when a push updates its production or staging branch, or select that branch in Run workflow.
+name: Publish website
+on:
+  push:
+    branches: [production, staging]
+  workflow_dispatch: {}
+
+permissions: {}
+
+jobs:
+  request:
+    if: github.repository == 'yrodiere-agent/in.relation.to'
+    uses: yrodiere-agent/.github/.github/workflows/publish-project.yml@publishing-live-test
+    with:
+      operation: Website
+    secrets:
+      HIBERNATE_PUBLISHING_REQUESTER_APP_PRIVATE_KEY: ${{ secrets.HIBERNATE_PUBLISHING_REQUESTER_APP_PRIVATE_KEY }}
